@@ -99,16 +99,8 @@ export const DATA = {
       dates: "2025 - Present",
       active: true,
       description:
-        "Mobile app that scans your Instagram, TikTok, X, Facebook, and Reddit history for posts that could hurt you with college admissions, recruiters, or rush, then lets you delete, archive, or keep each flagged post.",
-      technologies: [
-        "React Native",
-        "Expo",
-        "Rust",
-        "PostgreSQL",
-        "AWS",
-        "Cloudflare",
-        "Astro",
-      ],
+        "LLM-powered app that scans your Instagram, TikTok, X, Facebook, and Reddit history for posts that could hurt you with college admissions, recruiters, or rush, then lets you delete, archive, or keep each flagged post. An agent harness for your digital footprint.",
+      technologies: ["AI Agents", "Rust", "Axum", "Cloudflare", "PostgreSQL"],
       links: [
         {
           type: "Website",
