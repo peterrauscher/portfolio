@@ -2,6 +2,7 @@ import { sortPostsByDate } from "@/lib/posts";
 import { allPosts } from "content-collections";
 import { formatDate } from "@/lib/utils";
 import { DATA } from "@/data/resume";
+import { PERSON_ID } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXContent } from "@content-collections/mdx/react";
@@ -111,7 +112,9 @@ export default async function Blog({
     url: `${DATA.url}/blog/${slug}`,
     author: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: DATA.name,
+      url: DATA.url,
     },
   }).replace(/</g, "\\u003c");
 

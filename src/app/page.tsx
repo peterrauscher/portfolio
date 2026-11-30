@@ -9,10 +9,50 @@ import WorkSection from "@/components/section/work-section";
 import { SmartStack } from "@/components/smart-stack";
 import { allPosts } from "content-collections";
 import { sortPostsByDate } from "@/lib/posts";
+import { PERSON_ID } from "@/lib/json-ld";
 import { ArrowUpRight, MapPin } from "lucide-react";
 
 const heading =
   "text-[28px] leading-none font-semibold tracking-[-0.03em] sm:text-[34px]";
+
+const [addressLocality, addressRegion] = DATA.location.split(", ");
+const currentJob = DATA.work.find((job) => job.end === "Present");
+
+const profileJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: DATA.url,
+  mainEntity: {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: DATA.name,
+    url: DATA.url,
+    image: `${DATA.url}${DATA.avatarUrl}`,
+    description: DATA.summary,
+    email: `mailto:${DATA.contact.email}`,
+    jobTitle: currentJob?.title,
+    worksFor: currentJob && {
+      "@type": "Organization",
+      name: currentJob.company,
+      url: currentJob.href,
+    },
+    alumniOf: DATA.education.map((school) => ({
+      "@type": "CollegeOrUniversity",
+      name: school.school,
+      url: school.href,
+    })),
+    homeLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality,
+        addressRegion,
+        addressCountry: "US",
+      },
+    },
+    sameAs: [DATA.contact.social.GitHub.url, DATA.contact.social.LinkedIn.url],
+  },
+}).replace(/</g, "\\u003c");
 
 export default function Page() {
   const latest = sortPostsByDate(allPosts)[0];
@@ -31,6 +71,11 @@ export default function Page() {
 
   return (
     <main className="relative flex min-h-dvh flex-col gap-16">
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: profileJsonLd }}
+      />
       <section id="hero" className="scroll-mt-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-5">
           <div className="min-w-0 sm:pt-1">
