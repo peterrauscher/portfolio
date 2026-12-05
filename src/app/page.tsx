@@ -12,6 +12,11 @@ import { sortPostsByDate } from "@/lib/posts";
 import { PERSON_ID } from "@/lib/json-ld";
 import { ArrowUpRight, MapPin } from "lucide-react";
 
+// Square, face-centered. Google center-crops thumbnails to a square, which
+// clips the head on the 4:5 portrait. The hero's object-cover trims only the
+// sides, so the face stays framed.
+const HERO_PORTRAIT = "/portrait-square.webp";
+
 const heading =
   "text-[28px] leading-none font-semibold tracking-[-0.03em] sm:text-[34px]";
 
@@ -27,7 +32,7 @@ const profileJsonLd = JSON.stringify({
     "@id": PERSON_ID,
     name: DATA.name,
     url: DATA.url,
-    image: `${DATA.url}${DATA.avatarUrl}`,
+    image: [`${DATA.url}${HERO_PORTRAIT}`, `${DATA.url}/portrait-4x3.webp`],
     description: DATA.summary,
     email: `mailto:${DATA.contact.email}`,
     jobTitle: currentJob?.title,
@@ -89,7 +94,7 @@ export default function Page() {
           <div className="flex h-auto w-full shrink-0 gap-2.5 sm:h-[250px] sm:w-auto">
             <div className="relative aspect-[4/5] w-[56%] overflow-hidden rounded-[18px] sm:h-full sm:w-[200px]">
               <Image
-                src={DATA.avatarUrl}
+                src={HERO_PORTRAIT}
                 alt={DATA.name}
                 fill
                 priority
