@@ -6,25 +6,39 @@ import { sortPostsByDate } from "@/lib/posts";
 import { paginate, normalizePage } from "@/lib/pagination";
 import { ChevronRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Writing about software, work, and how I think about time and career.",
-  openGraph: {
-    title: "Blog",
-    description:
-      "Writing about software, work, and how I think about time and career.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Blog",
-    description:
-      "Writing about software, work, and how I think about time and career.",
-  },
-};
+const DESCRIPTION =
+  "Writing about software, work, and how I think about time and career.";
 
 const PAGE_SIZE = 5;
 const BLUR_FADE_DELAY = 0.04;
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}): Promise<Metadata> {
+  const { page: pageParam } = await searchParams;
+  const totalPages = Math.ceil(allPosts.length / PAGE_SIZE);
+  const page = normalizePage(pageParam, totalPages);
+  // Each paginated page is its own canonical URL (never page 1).
+  const path = page > 1 ? `/blog?page=${page}` : "/blog";
+
+  return {
+    title: "Blog",
+    description: DESCRIPTION,
+    alternates: { canonical: path },
+    openGraph: {
+      url: path,
+      title: "Blog",
+      description: DESCRIPTION,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Blog",
+      description: DESCRIPTION,
+    },
+  };
+}
 
 export default async function BlogPage({
   searchParams,

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "The AI coding tools, infrastructure, and subscriptions I use day to day.",
   openGraph: {
+    url: "/ai-stack",
     title: "AI Stack",
     description:
       "The AI coding tools, infrastructure, and subscriptions I use day to day.",

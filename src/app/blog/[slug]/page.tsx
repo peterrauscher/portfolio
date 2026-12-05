@@ -104,7 +104,7 @@ export default async function Blog({
     "@type": "BlogPosting",
     headline: post.title,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
     description: post.summary,
     image: post.image
       ? `${DATA.url}${post.image}`
@@ -142,7 +142,17 @@ export default async function Blog({
           {post.title}
         </h1>
         <p className="text-muted-foreground text-sm">
-          {formatDate(post.publishedAt)}
+          By{" "}
+          <Link
+            href="/"
+            className="hover:text-foreground underline underline-offset-4"
+          >
+            {DATA.name}
+          </Link>{" "}
+          ·{" "}
+          <time dateTime={post.publishedAt}>
+            {formatDate(post.publishedAt)}
+          </time>
         </p>
       </div>
       <div className="my-6 flex w-full items-center">
